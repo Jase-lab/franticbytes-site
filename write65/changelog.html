@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#03140a">
+  <title>Write65 Change Log — FranticBytes BBS</title>
+  <meta name="description" content="What changed in each Write65 release, newest first.">
+  <link rel="canonical" href="https://www.franticbytes.com/write65/changelog">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>.cl-sec { color: var(--amber); margin: 0.9rem 0 0.1rem; }</style>
+</head>
+<body>
+  <div class="crt">
+    <div class="bezel">
+      <div class="screen-wrap">
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+        <header class="status-bar">
+          <span id="status-left">FRANTICBBS  //  NODE 1<span class="status-baud">  //  2400 8-N-1</span>  //  WRITE65 CHANGE LOG</span>
+          <span id="status-right"><span class="status-clock" id="status-clock"></span></span>
+        </header>
+        <main class="screen">
+          <section class="panel">
+            <h1 id="title">WRITE65 CHANGE LOG</h1>
+            <p class="rule" aria-hidden="true">========================================</p>
+            <p class="dim">What changed in each Write65 release, newest first. Each download also includes the notes for its own version as RELEASENOTES.txt.</p>
+
+            <h3 class="files-section" id="v1-0">Write65 1.0 <span class="ver">2026-12-01</span></h3>
+            <p class="cl-sec">Improved</p>
+            <ul class="copy-features">
+              <li>Find stays open while you go from hit to hit. Type a term, press Return to find the next match, and press Return again for the one after that. Esc closes the dialog. If nothing matches, Not found stays on the status line with the box still up.</li>
+            </ul>
+            <p>All editions, including the MEGA65 disk, are 1.0 together.</p>
+
+            <h3 class="files-section" id="v0-9-3">Write65 0.9.3 BETA <span class="ver">2026-11-24</span></h3>
+            <p class="cl-sec">New</p>
+            <ul class="copy-features">
+              <li>The About screen now does more than look pretty. Click the email address to start a message to us, or click www.franticbytes.com to visit the site. You can also use the Up and Down arrows to move between them and press Enter.</li>
+            </ul>
+            <p class="cl-sec">Improved</p>
+            <ul class="copy-features">
+              <li>The Help on Mac, Windows, and Linux now makes clear that you type accented letters the way you normally do on your computer. The Ctrl/Alt accent table in Help is just for the MEGA65.</li>
+            </ul>
+            <p class="cl-sec">Fixed</p>
+            <ul class="copy-features">
+              <li>Accented letters like é, è, ñ, and € now type properly on Mac, Windows, and Linux. On the Mac, Option key combinations and dead keys work again, and on Windows and Linux, AltGr letters like € come through too.</li>
+              <li>Closing the About screen no longer leaves the FranticBytes logo hanging around on your page.</li>
+            </ul>
+            <p>All versions, including the MEGA65 disk, are now 0.9.3 to keep things simple. The MEGA65 edition itself has no changes this time.</p>
+
+            <nav class="menu">
+              <a class="menu-item" href="/#/write65"><kbd>W</kbd> Back to Write65</a>
+              <a class="menu-item" href="/#/menu"><kbd>M</kbd> Back to Main Menu</a>
+            </nav>
+          </section>
+        </main>
+        <footer class="status-bar footer-bar">
+          <span id="footer-left"></span>
+          <span id="footer-right" class="sysop-corner">
+            <span class="sysop-name"><span class="ft-full">SYSOP: LordFrazzle</span><span class="ft-short">SYSOP</span></span>
+            <span class="presence" id="sysop-presence"><span class="dot" aria-hidden="true"></span><span class="presence-label"></span></span>
+          </span>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      function boardClock() {
+        try {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Denver",
+            day: "2-digit",
+            month: "short",
+            year: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+          }).formatToParts(new Date());
+          var get = function (t) {
+            for (var i = 0; i < parts.length; i++) if (parts[i].type === t) return parts[i].value;
+            return "";
+          };
+          var date = get("day") + " " + get("month").replace(".", "").toUpperCase() + " " + get("year");
+          var time = String(get("hour")).padStart(2, "0") + ":" + String(get("minute")).padStart(2, "0");
+          return date + "  " + time;
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function sysopIsOnline() {
+        try {
+          var key = "fb_sysop_online";
+          var existing = sessionStorage.getItem(key);
+          if (existing === "1" || existing === "0") return existing === "1";
+          var on = Math.random() < 0.5;
+          sessionStorage.setItem(key, on ? "1" : "0");
+          return on;
+        } catch (e) {
+          return Math.random() < 0.5;
+        }
+      }
+
+      var on = sysopIsOnline();
+      var presence = document.getElementById("sysop-presence");
+      if (presence) {
+        presence.className = "presence " + (on ? "online" : "offline");
+        presence.title = on ? "SysOp is on the board" : "SysOp is away from the board";
+        var label = presence.querySelector(".presence-label");
+        if (label) label.textContent = on ? "ONLINE" : "OFFLINE";
+      }
+      function paintClock() {
+        var clock = document.getElementById("status-clock");
+        var right = document.getElementById("status-right");
+        if (right) right.innerHTML = '<span class="status-clock" id="status-clock">' + boardClock() + '</span>';
+        else if (clock) clock.textContent = boardClock();
+        var left = document.getElementById("footer-left");
+        try {
+          var start = sessionStorage.getItem("fb_session_start");
+          if (start && left) {
+            var onMin = Math.max(0, Math.floor((Date.now() - Number(start)) / 60000));
+            var remain = Math.max(0, 60 - onMin);
+            var handle = "GUEST";
+            try { handle = localStorage.getItem("fb_handle") || "GUEST"; } catch (e2) {}
+            var lvl = sessionStorage.getItem("fb_session_level") || "";
+            function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+            left.innerHTML = '<span class="session-handle">' + esc(handle) + '</span>' +
+              '<span class="session-meta">' + (lvl ? ('  LVL ' + esc(lvl)) : '') +
+              '  <span class="status-timeleft"><span class="ft-full">TIME LEFT: ' + remain +
+              '</span><span class="ft-short">TR:' + remain + '</span></span></span>';
+          }
+        } catch (e) {}
+      }
+      paintClock();
+      setInterval(paintClock, 15000);
+    })();
+  </script>
+  <script>
+    document.addEventListener("keydown", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var k = (ev.key || "").toUpperCase();
+      if (k === "W") location.href = "/#/write65";
+      else if (k === "M" || k === "ESCAPE") location.href = "/#/menu";
+    });
+  </script>
+</body>
+</html>

@@ -506,7 +506,7 @@
     const screensBtn = product.screens && (product.screens.plates || []).length
       ? `<button type="button" class="menu-item" data-go="screens"><kbd>S</kbd> ${escapeHtml(product.screens.title || "Actual Screen Photos")}</button>`
       : "";
-    nav.innerHTML = `${screensBtn}<button type="button" class="menu-item" data-go="downloads"><kbd>D</kbd> Download Write65</button><button type="button" class="menu-item" data-go="menu"><kbd>M</kbd> Back to Main Menu</button>`;
+    nav.innerHTML = `${screensBtn}<button type="button" class="menu-item" data-go="downloads"><kbd>D</kbd> Download Write65</button><a class="menu-item" href="/write65/changelog"><kbd>C</kbd> Changelog</a><button type="button" class="menu-item" data-go="menu"><kbd>M</kbd> Back to Main Menu</button>`;
     showPanel("product");
     setHash("#/" + product.id);
     nav.querySelector(".menu-item").focus({ preventScroll: true });
@@ -2089,6 +2089,7 @@
 
     if (state.view === "product" && k === "D" && !typing) { ev.preventDefault(); go("downloads"); return; }
     if (state.view === "product" && k === "S" && !typing) { ev.preventDefault(); go("screens"); return; }
+    if (state.view === "product" && k === "C" && !typing) { ev.preventDefault(); location.href = "/write65/changelog"; return; }
 
     if (state.view === "screens") {
       if (k === "D") { ev.preventDefault(); go("downloads"); return; }

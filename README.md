@@ -30,6 +30,7 @@ Custom domain: add `www.franticbytes.com` on the Pages project. In Microsoft 365
 2. When the version changes, edit `products.json` (`version` and each `filename`). The menu and download list update on the next visit.
 3. To add a product later, append an object to the `products` array (and add a matching `downloads/<id>/` folder).
 4. Keep each file **under 25 MB** (Cloudflare Pages free per-file limit). See the note in [`downloads/write65/README.md`](downloads/write65/README.md).
+5. For each Write65 release, also prepend that version's entry (heading, date, and its notes without the Guild opening or the thank-you closer) to the top of [`write65/changelog.html`](write65/changelog.html), in the same commit as the zips. Copy the text from `docs/release-notes/<VERSION>.txt` in the product repo; do not write or rewrite it. The page is served at https://www.franticbytes.com/write65/changelog.
 
 The board HEAD-checks a download before starting it. Missing files open a “COMING SOON” dialog instead of a raw 404. A direct visit to a missing `/downloads/...` path uses the same BBS-style 404 page.
 
